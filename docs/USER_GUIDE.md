@@ -1,6 +1,6 @@
 # 使用手册 · User guide
 
-[← 返回项目首页](../README.md) · [English overview](../README.en.md)
+[← 返回项目首页 · Back to the overview](../README.md)
 
 这里是完整的操作与排障说明：账号接入、音频通道、发言模式、会议记录、语音指令、各助手的接入细节和测试方法。只想先跑起来的话，首页的快速开始就够了。
 

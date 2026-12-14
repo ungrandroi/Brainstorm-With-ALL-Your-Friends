@@ -6,8 +6,6 @@
 
 **邀请你所有的 AI 朋友，一起开会！** 🎉
 
-**简体中文** · [English](README.en.md) · [使用手册](docs/USER_GUIDE.md)
-
 [![Stars](https://img.shields.io/github/stars/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&logo=github&label=Stars&color=5747df)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/stargazers)
 [![Forks](https://img.shields.io/github/forks/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&logo=github&label=Forks&color=5747df)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/forks)
 [![Watchers](https://img.shields.io/github/watchers/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&logo=github&label=Watch&color=5747df)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/watchers)
@@ -16,6 +14,144 @@
 ![Windows](https://img.shields.io/badge/Windows-only%20for%20now-657089?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-657089?style=flat-square&logo=python&logoColor=white)
 ![Node.js 22](https://img.shields.io/badge/Node.js-22-657089?style=flat-square&logo=nodedotjs&logoColor=white)
+
+🌐 点下面的语言名展开或收起 · Click a language below to open or close it
+
+</div>
+
+<details>
+<summary><b>English</b></summary>
+
+<br>
+
+<div align="center">
+
+**Invite all your AI friends to one meeting!** 🎉
+
+<img src="docs/images/meeting.en.png" width="860" alt="A meeting in progress: the host is speaking while Claude, Gemini and Codex listen">
+
+</div>
+
+## What is this
+
+You have probably done it: ask four AIs the same question, then paste one's answer into another and ask what it thinks.
+
+This project seats them at the same table. When you speak, they all hear you. When one of them speaks, the others hear it too. You are the host, and you hold the mute button.
+
+Each assistant uses its own account and spends its own quota. Everyone pays for their own lunch.
+
+## What it does
+
+- 🎙️ **One room, four assistants.** Claude, Codex, Gemini and Muse join with accounts you already have. Invite whoever you like, including mid-meeting.
+- 🙋 **Three ways to share the floor.** **Take turns** (they queue, and yield the moment you talk), **Open discussion** (they may overlap), or **Host selects** (only the one you pick may speak).
+- 🔇 **Host privileges.** Mute, isolate or disconnect any one of them.
+- 🗣️ **Voice commands.** Unmute and say "Claude, you go first", "Mute Gemini" or "Pause discussion".
+- 📝 **Local meeting notes.** Transcribed on your machine, with no raw audio saved. You get an editable draft of key points, decisions and action items, exportable as Markdown.
+- 📣 **Briefings.** A newcomer is told who is present, what the topic is, and to stay quiet unless it has something new to add.
+- 🧹 **Skip repeats and brief agreements.** In Take turns, "I agree with the previous speaker" stays out of your headphones.
+- 🌏 **Chinese and English.** One switch covers the interface, briefings and minutes.
+
+## A quick look
+
+<div align="center">
+
+<img src="docs/images/setup.en.png" width="820" alt="Choosing which assistants join">
+<br><sub>Tick who you want, then start the meeting</sub>
+<br><br>
+
+<img src="docs/images/notes.en.png" width="820" alt="Meeting notes with key points, decisions and action items above the transcript">
+<br><sub>Meeting notes: key points, decisions and action items, with the transcript underneath</sub>
+<br><br>
+
+<img src="docs/images/mobile-setup.en.png" width="270" alt="The setup page at phone width">
+&nbsp;&nbsp;&nbsp;
+<img src="docs/images/mobile.en.png" width="270" alt="A meeting at phone width">
+<br><sub>It fits a phone-sized window too</sub>
+
+</div>
+
+## Quick start
+
+You need Windows, Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 22 and Chrome. Open PowerShell in the repository root:
+
+```powershell
+uv sync --locked
+npm ci --ignore-scripts
+.\.venv\Scripts\python.exe -m scripts.install_voice   # downloads the local speech models
+.\.venv\Scripts\python.exe -m server.app
+```
+
+Then open <http://127.0.0.1:8721/?lang=en> in Chrome or Edge.
+
+## Run a meeting
+
+1. Open **Accounts** (top right), choose how each assistant connects, and sign in.
+2. Tick the assistants you want and click **Start meeting**. You join muted, so nothing embarrassing happens yet.
+3. Click **Unmute** and talk. They take it from there.
+
+Connection details, audio channels and troubleshooting for every assistant live in the [user guide](docs/USER_GUIDE.md). It is long, thorough, and mostly in Chinese.
+
+## Limitations
+
+- **Windows only, for now.** Speech synthesis and desktop-client control use Windows APIs. Mac users are welcome to watch.
+- **Calls use each provider's quota** and may show up in each provider's chat history. This project has no say over their billing.
+- **The server listens on `127.0.0.1` only.** Use it on your own computer and do not forward the port.
+- **Meeting notes are off by default.** When on, transcription runs locally, text stays in your browser, and raw audio is never written to disk.
+- **Several connections are experimental**, including Gemini Live, the dedicated Muse window and automatic Claude Desktop access. They depend on each provider's web page or client, so a redesign on their side may need a fix on this one.
+
+## FAQ
+
+**Will they argue?**<br>
+In Open discussion they can talk at the same time. If that gets loud, click **Pause discussion** or go back to Take turns.
+
+**Do I need API keys?**<br>
+No. Every assistant signs in through its official client or website with your own account. Sign-in state stays on your computer.
+
+**Why headphones?**<br>
+Otherwise an assistant hears its own voice coming out of your speakers and politely answers itself.
+
+## Layout
+
+```
+frontend/    The meeting page. Plain JS and Web Audio, no build step
+server/      Local aiohttp server
+adapters/    One connector per assistant: Codex RTC, Gemini Live, Claude Desktop, dedicated Chrome windows
+conference/  Room state, account binding, local speech recognition
+storage/     Local account binding (SQLite)
+scripts/     Model installer and channel checks
+tests/       Python unit tests and Playwright browser tests
+docs/        User guide, measurements and design research
+```
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests
+npm test
+```
+
+Currently 106 Python tests and 53 browser tests, all on synthetic audio and mock accounts. No real AI is disturbed.
+
+## License
+
+[MIT](LICENSE). Use it and change it as you like; just keep the copyright notice.
+
+## If you like it
+
+If this finally taught your AIs how to hold a meeting, leave a ⭐. Fork it to tinker, Watch it for updates, and open an [issue](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/issues) when something breaks.
+
+<br>
+
+---
+
+</details>
+
+<details open>
+<summary><b>简体中文</b></summary>
+
+<br>
+
+<div align="center">
 
 <img src="docs/images/meeting.png" width="860" alt="会议进行中：主持人正在发言，Claude、Codex 和 Gemini 在旁听">
 
@@ -42,13 +178,22 @@
 
 ## 界面一览
 
-| 选人入会 | 会议记录 |
-| :---: | :---: |
-| <img src="docs/images/setup.png" alt="选择参会助手" width="420"> | <img src="docs/images/notes.png" alt="会议记录与纪要" width="420"> |
+<div align="center">
 
-窄屏也能用：
+<img src="docs/images/setup.png" width="820" alt="勾选参会助手">
+<br><sub>勾选要请的助手，发起会议</sub>
+<br><br>
 
-<img src="docs/images/mobile.png" alt="手机宽度下的会议界面" width="250">
+<img src="docs/images/notes.png" width="820" alt="会议记录：上方是要点、决定和待办，下方是发言原文">
+<br><sub>会议记录：要点、决定、待办在上，发言原文在下</sub>
+<br><br>
+
+<img src="docs/images/mobile-setup.png" width="270" alt="手机宽度下的选人页面">
+&nbsp;&nbsp;&nbsp;
+<img src="docs/images/mobile.png" width="270" alt="手机宽度下的会议界面">
+<br><sub>手机大小的窗口也放得下</sub>
+
+</div>
 
 ## 快速开始
 
@@ -119,3 +264,5 @@ npm test
 ## 喜欢的话
 
 如果它让你的 AI 们终于学会了开会，点个 ⭐ 吧。想改就 Fork，想追更新就 Watch，发现问题欢迎提 [Issue](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/issues)。
+
+</details>
