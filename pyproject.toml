@@ -1,0 +1,22 @@
+[project]
+name = "agentmeet"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp==3.14.5",
+    "comtypes>=1.4.11 ; sys_platform == 'win32'",
+    "numpy>=2.5.5",
+    "psutil>=6 ; sys_platform == 'win32'",
+    "pycaw>=20251023 ; sys_platform == 'win32'",
+    "pywin32>=310 ; sys_platform == 'win32'",
+    "pywinpty==3.1.2 ; sys_platform == 'win32'",
+    "sherpa-onnx>=2.0.4",
+    "winrt-windows-foundation>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+    "winrt-windows-foundation-collections>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+    "winrt-windows-media-speechsynthesis>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+    "winrt-windows-storage-streams>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+]
+
+[tool.uv]
+package = false
+link-mode = "copy"

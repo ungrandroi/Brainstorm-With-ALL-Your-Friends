@@ -1,0 +1,26 @@
+.audit/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.agentmeet/
+.models/
+.tools/
+node_modules/
+
+# Local identities, session data and diagnostic output
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.har
+*.wav
+!tests/fixtures/notes-mock-a.wav
+!tests/fixtures/notes-mock-b.wav
+AgentMeet-*.md
+Brainstorm With ALL Your Friends - *.md

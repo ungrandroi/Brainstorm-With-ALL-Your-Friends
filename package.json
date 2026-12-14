@@ -1,0 +1,10 @@
+{
+  "name": "agentmeet",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/audio.cjs tests/floor.cjs tests/calls.cjs tests/minutes.cjs tests/muse.cjs tests/english.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

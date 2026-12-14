@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语音会议 · Brainstorm With ALL Your Friends</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/calls.css">
+  <script type="module" src="/calls.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand" lang="en"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span id="productName">Brainstorm With <span><strong>ALL</strong> Your Friends</span></span>
+  </div>
+
+  <div class="profile">
+    <button type="button" id="language" class="link" lang="en">English</button>
+    <span id="status">未接通</span>
+    <button class="link" id="notesShow" aria-controls="notesPanel" aria-expanded="false">历史记录</button>
+    <button id="openAccounts" class="quiet" aria-haspopup="dialog" aria-controls="accounts">账号设置</button>
+  </div>
+</div></header>
+<main>
+  <div class="heading">
+    <div><div class="roomtitle"><h1>语音会议</h1><time hidden id="duration">00:00</time>
+        <div class="meetingChecks">
+          <label class="keepCall" title="切到后台时保持开麦、点名、互听和已开启的记录。取消勾选后，切到后台会自动静音并暂停转发和记录。">
+            <input id="keepCall" type="checkbox" checked autocomplete="off">后台保持通话
+          </label>
+          <div class="recordOption">
+            <label class="keepCall"><input id="notesStart" type="checkbox" autocomplete="off" aria-describedby="notesTip"><span id="notesLabel" aria-live="polite">会议记录</span></label>
+            <button id="notesHelp" type="button" aria-label="会议记录与网页历史说明" aria-describedby="notesTip" aria-expanded="false" aria-controls="notesTip">?</button>
+            <div id="notesTip" role="tooltip" hidden>
+              <p><b>本地会议记录</b>勾选后，会议应用会在本机转写本场发言并生成纪要。文字保存在当前浏览器，不保存原始音频。取消勾选可停止记录。</p>
+              <p><b>网页对话历史</b>使用网页版时，即使不勾选，对话也可能出现在各助手账号的历史记录中，具体取决于平台和账号设置。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="intro">可多选助手，也可独自入会。入会时默认静音。</p></div>
+    <div class="buttons">
+    <button class="primary" id="startMeeting"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>发起会议</button>
+    <button class="quiet danger" id="end" hidden>结束会议</button></div>
+  </div>
+  <div id="notice" role="status"></div>
+  <section id="notesPanel" class="panel" hidden aria-label="会议记录">
+    <div class="sectionTitle">
+      <div class="buttons"><h2>会议记录</h2><select id="notesHistory" aria-label="选择会议记录"></select></div>
+      <div class="buttons">
+        <button id="notesExport" class="quiet">导出 Markdown</button>
+        <button id="notesDelete" class="link danger">删除</button>
+        <button id="notesHide" class="quiet">收起</button>
+      </div>
+    </div>
+    <p id="notesStatus" role="status"></p>
+    <p id="notesError" role="alert"></p>
+    <section id="minutesDraft" hidden>
+      <div class="sectionTitle"><h2>会议纪要</h2><button class="link" id="notesRefine">用 Codex 整理</button></div>
+      <div class="minutesGrid">
+        <label>讨论要点<textarea id="notesSummary" rows="5" placeholder="填写讨论要点"></textarea></label>
+        <label>决定<textarea id="notesDecisions" rows="5" placeholder="未识别到明确决定，可补充"></textarea></label>
+        <label>待办<textarea id="notesTasks" rows="5" placeholder="填写任务、负责人和期限"></textarea></label>
+      </div>
+    </section>
+    <div id="notesBody" hidden>
+      <div class="sectionTitle"><h2>发言原文 <span class="badge" id="notesCount"></span></h2>
+        <button class="link" id="notesLatest">回到最新</button></div>
+      <ol id="notesLines" tabindex="0" aria-label="按发言时间排列"></ol>
+    </div>
+    <p>仅在本机转写，文字保存在当前浏览器中。不会保存原始音频。自动转写和纪要可能有误，请核对后使用。</p>
+  </section>
+  <section id="live" hidden>
+    <div class="panel readout">
+      <span class="micicon" data-icon="mic"></span>
+      <div><h2 id="mode"></h2><p id="flow"></p></div>
+      <label class="keepCall" id="autoNameLabel" title="在本机识别开麦时的简短指令。开麦发言仍按会议模式传送，也可能被会议记录转写。">
+        <input id="autoName" type="checkbox" checked autocomplete="off">开麦语音控制
+      </label>
+    </div>
+    <section id="floorPanel" class="panel" aria-label="发言控制" hidden>
+      <div class="sectionTitle">
+        <div class="clientChoice" role="group" aria-label="发言模式">
+          <button id="smart" aria-pressed="true">智能轮流</button>
+          <button id="share" aria-pressed="false">自由讨论</button>
+          <button id="named" aria-pressed="false">主持人点名</button>
+        </div>
+      </div>
+      <div class="turnInfo"><p id="turnStatus" role="status"></p><button class="link" id="nextTurn" hidden>结束本轮</button></div>
+      <div id="repeatControls" class="turnInfo">
+        <label class="keepCall"><input id="filterRepeats" type="checkbox" checked autocomplete="off">过滤复述和附和</label>
+        <span id="repeatStatus" role="status"></span>
+      </div>
+    </section>
+    <p id="listenerInfo" hidden></p>
+    <div id="seats" class="stage">
+      <div id="hostControls" class="buttons" role="group" aria-label="主持人控制" hidden>
+        <button class="primary" id="mute">开麦</button>
+        <button class="quiet" id="pause">暂停讨论</button>
+      </div>
+    </div>
+    <section id="moreGuests" aria-labelledby="moreTitle">
+      <div class="sectionTitle"><h2 id="moreTitle">邀请助手</h2></div>
+      <div id="availableAgents"></div>
+    </section>
+    <p id="multiHint">智能轮流和自由讨论可开启全员互听。点「暂停讨论」停止转发，通话仍可能消耗账号额度。</p>
+    <details id="quality" class="guide panel" hidden>
+      <summary>音频状态</summary>
+      <div id="qualityRows"></div>
+      <p>仅在本机显示。网页线路统计的是专用窗口到会议的音频，丢包和补偿为最近一个采样周期的数值。短时补缓冲也可能是说话停顿。缓冲时长不含模型响应时间。</p>
+    </details>
+    <details class="guide panel"><summary>静音、点名、隔离和挂断</summary>
+      <p>静音会阻止该助手的声音传给所有人，助手仍能按当前模式收听。它可能继续生成回复和消耗额度。隔离会切断双向声音。</p>
+      <p>开启「后台保持通话」时，切换标签页或最小化不会自动关麦。关闭此选项后，进入后台会切到「仅我收听」并暂停记录，返回后需手动开麦。</p>
+      <p>智能轮流时，当前助手停顿约 1.5 秒后交接。点「结束本轮」会停止当前回答、清空全部排队发言，并拦住迟到的回答。你再次开口或点「开始下一轮」后，助手可以重新发言。</p>
+      <p>助手会听到「主持人说」「克劳德说」等提示，耳机和会议记录不包含这些提示。每位助手的待播语音在本机内存中最多保留 30 秒。你插话、切换模式或成员变动时清空旧队列。</p>
+      <p>智能轮流开启全员互听后，本机只跳过简短的纯附和和整句重复。接话可能稍有延迟。识别失败时正常播放。过滤不保存录音或文字，也不会开启会议记录。</p>
+      <p>打开「开麦语音控制」后，开麦说「克劳德，你先说」「杰米尼，先静音」「解除静音二号」「大家先暂停一下」。智能轮流时，直接叫名字可优先发言，说「点名一号」则切换到单独点名。</p>
+      <p>说「Codex，你可以退出会议了」后，核对名字，再说「确认退出」或点确认。指令在本机识别。开麦发言会按当前模式传给助手，也可能被会议记录转写。二次确认语音不转发、不记入会议记录。</p>
+      <p>「暂停讨论」会关麦并暂停转发，你仍可收听。点「继续讨论」恢复之前的模式和麦克风状态。成员变动后需重新开麦。</p>
+      <p>主持人点名时只有被点名的助手能发言。点名只给指定席位送话。全员互听期间，静音助手也能听到未静音成员。仅我收听时，不向任何助手转发。</p>
+      <p>移出助手或结束会议会关闭自动发起的通话。手动接入的通话请自行结束。</p>
+    </details>
+  </section>
+  <section id="setup">
+    <section id="quickCall">
+      <div class="sectionTitle pickerTitle">
+        <h2>参会助手 <span id="pickedCount" aria-live="polite">已选 0 位</span></h2>
+        <button id="selectAll" class="link">全选</button>
+      </div>
+      <div id="participants" role="group" aria-label="参会助手"></div>
+      <p id="selectionHint" role="status" hidden></p>
+    </section>
+
+    <section class="panel myAudio" aria-label="主持人设备">
+      <details id="advanced">
+        <summary>
+          <span class="micicon" data-icon="mic"></span>
+          <span class="deviceInfo">
+            <strong>我的设备</strong><span class="hostMute">入会时静音</span>
+            <span class="deviceNames"><span id="quickState">默认音频</span> · <span id="selectedDevices"></span></span>
+          </span>
+          <span class="deviceEdit">更换设备</span>
+        </summary>
+        <div class="deviceBody">
+          <div class="fields">
+            <label>麦克风<select id="mic" autocomplete="off"></select></label>
+            <label>耳机或扬声器<select id="phones" autocomplete="off"></select></label>
+          </div>
+          <div class="sectionTitle">
+            <label class="checkline"><input type="checkbox" id="showVirtual" autocomplete="off">显示虚拟音频设备</label>
+            <button id="devices" class="link">读取音频设备</button>
+          </div>
+          <p>选择会自动保存在此浏览器。首次读取可能短暂启用麦克风，读取后立即释放。</p>
+        </div>
+      </details>
+      <div class="buttons">
+        <button id="defaults" class="quiet" title="只重置你的麦克风和耳机，保留助手的接入方式">使用默认音频</button>
+        <button id="checkAudio" class="quiet" disabled title="仅在本机检查设备，不拨打助手">本机自检</button>
+      </div>
+    </section>
+
+    <section id="meetingOptions" class="panel" aria-label="会议设置">
+      <details class="settingRow" id="briefSettings">
+        <summary><span class="rowIcon" data-icon="brief"></span><span class="rowTitle">入会说明</span><span id="briefSummary" class="rowState"></span></summary>
+        <div class="settingBody">
+          <label><input type="checkbox" id="briefEnabled" checked autocomplete="off">邀请时自动介绍参会者和发言规则</label>
+          <div id="briefFields">
+            <p class="ruleText">优先回答主持人。其他助手发言时先旁听，被提问、有新观点或需要纠正时再开口，避免复述和附和。</p>
+            <label for="briefTopic">议题与进度 <span id="topicCount">选填 · 0 / 80</span></label>
+            <textarea id="briefTopic" rows="2" maxlength="80" autocomplete="off" placeholder="例如，周五上线，今天确定验收负责人。"></textarea>
+            <label><input type="checkbox" id="briefRecent" autocomplete="off">向中途加入的助手分享最近 3 条发言</label>
+            <p>仅使用本场已转写的记录，最多 90 字，可能包含点名交流。</p>
+            <p id="briefPreview" hidden></p>
+            <div class="briefDelivery">
+              <p><b>受邀助手</b>收到完整说明。Codex RTC 接收文字，其他线路由本机朗读，主持人静音时也会播放。</p>
+              <p><b>其他成员</b>只听到新成员加入的通知，不含议题和发言。隔离席位不接收通知。</p>
+            </div>
+          </div>
+          <p>更改从下一次邀请起生效。</p>
+        </div>
+      </details>
+      <div id="routePlan">
+        <details id="channels" class="settingRow">
+          <summary><span class="rowIcon" data-icon="route"></span><span class="rowTitle">助手音频通道</span><span id="planLabel" class="rowState"></span></summary>
+          <div class="settingBody channelBody">
+            <p id="channelHint"></p>
+            <table aria-label="助手音频通道预览">
+              <thead><tr><th scope="col">助手</th><th scope="col">会议 → 助手</th><th scope="col">助手 → 会议</th></tr></thead>
+              <tbody id="channelRows"></tbody>
+            </table>
+            <p>点助手名称可更换接入方式。每位助手都听不到自己的回传，静音和隔离照常生效。</p>
+          </div>
+        </details>
+        <button class="link" id="directPreset" title="将四位助手切换到默认免驱方式">使用免驱配置</button>
+      </div>
+      <details id="manualLines" class="settingRow">
+        <summary><span class="rowIcon" data-icon="plug"></span><span class="rowTitle">手动接入通话</span><span id="manualState" class="rowState">高级 · 仅用于已接通的外部通话</span></summary>
+        <div class="settingBody">
+          <p>常规会议直接在上方选择助手。这里用于混合已在其他客户端接通的电话，需要独立的虚拟音频线路，不会自动拨号。</p>
+          <details class="wiring">
+            <summary>如何配置 Voicemeeter 和通话线路？</summary>
+            <ol>
+              <li>每路通话要有独立的送话通道。客户端麦克风选专用虚拟输入，避免直接使用你的真实麦克风。</li>
+              <li>例如将 Voicemeeter Input 只送到 B1，AUX Input 只送到 B2。关闭其他转发，避免回声。</li>
+              <li>第一路「发送到」选 Voicemeeter Input，客户端麦克风选 Out B1。第二路可用 AUX Input 和 Out B2。</li>
+              <li>网页通话可选通话标签页并分享音频。桌面客户端的扬声器需送入另一条独立虚拟线，「接收自」选该线的录音端。不要混入系统声音。</li>
+            </ol>
+          </details>
+          <div class="sectionTitle">
+            <h2>通话线路</h2>
+            <div class="buttons">
+              <select id="preset" aria-label="选择客户端"><option>Codex</option><option>Muse</option><option>Claude</option><option>ChatGPT</option><option>Gemini</option><option>自定义</option></select>
+              <button id="add" class="quiet">＋ 添加通话</button>
+            </div>
+          </div>
+          <div id="lines"></div>
+          <div class="bottom">
+            <p>接通后默认只收听。请在原客户端挂断通话。</p>
+            <div class="buttons">
+              <button id="resetLines" class="quiet" hidden>清空手动线路并返回</button>
+              <button id="start" class="primary">接通线路</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </section>
+</main>
+<dialog id="commandBox" aria-labelledby="commandTitle">
+  <h2 id="commandTitle">确认移出助手</h2>
+  <p id="commandPrompt" role="status"></p>
+  <p>确认期间麦克风只用于本机识别，不向助手送话。说「取消」或按 Esc 即可放弃。</p>
+  <div class="buttons"><button class="quiet" id="commandStop" autofocus>取消</button><button class="quiet danger" id="commandConfirm">确认移出</button></div>
+</dialog>
+<dialog id="guestDialog" aria-labelledby="guestTitle">
+  <div class="sectionTitle">
+    <h2 id="guestTitle"></h2><button id="guestCancel" class="quiet">取消</button>
+  </div>
+  <p id="guestHelp"></p>
+  <div class="buttons">
+    <a id="guestSite" target="_blank" rel="noopener noreferrer" class="link"></a>
+    <a id="guestGuide" target="_blank" rel="noopener noreferrer" class="link">官方语音说明 ↗</a>
+  </div>
+  <label for="guestMode">从哪里接收回答</label>
+  <select id="guestMode">
+    <option value="tab">独立浏览器标签页 · 分享标签页音频</option>
+    <option value="device">客户端 · 独立音频设备</option>
+  </select>
+  <label class="checkline"><input type="checkbox" id="guestExtension">已启用并单独配置 VAIO 扩展线路</label>
+  <div id="guestRoute">
+    <label for="guestMic">在对方客户端选择这个麦克风</label>
+    <select id="guestMic"></select>
+    <div id="guestReturn">
+      <label for="guestSpeaker">在对方客户端选择这个扬声器</label>
+      <select id="guestSpeaker"></select>
+    </div>
+  </div>
+  <p id="guestHint" role="status"></p>
+  <p id="guestError" role="alert"></p>
+  <label class="checkline"><input type="checkbox" id="guestConfirmed">我已选好专用设备并启动语音，线路只有这位助手在用。</label>
+  <div class="buttons"><button id="guestConfirm" class="primary" disabled>选择标签页并接入</button>
+    <button class="quiet" id="guestRefresh">重新检查线路</button></div>
+  <p>不要选择真实麦克风。只有能独立选择设备的通话才能接入。移出席位后，请在原客户端结束通话。</p>
+</dialog>
+<dialog id="accounts" aria-labelledby="accountTitle">
+  <div class="sectionTitle"><h2 id="accountTitle">账号设置</h2><button id="closeAccounts" class="quiet">完成</button></div>
+  <p id="accountHelp">选择助手，设置接入方式或登录账号。接入偏好会自动保存在当前浏览器。</p>
+  <section id="agentSettings" class="panel" aria-label="助手接入设置">
+    <details id="claudeSettings" class="quick guide" name="agentAccess">
+      <summary>Claude</summary>
+      <div class="sectionTitle">
+        <label for="claudeMethod">接入方式</label>
+        <select id="claudeMethod">
+          <option value="chrome">网页 · Claude 语音</option>
+          <option value="desktop">客户端 · Claude 桌面版</option>
+        </select>
+      </div>
+      <div id="desktopDetails">
+        <p>请先在 Claude 桌面版登录，并保持 Voicemeeter Banana 运行。</p>
+        <p id="desktopStatus" role="status"></p>
+        <details id="manualGuide" class="guide">
+          <summary>手动接入已有通话</summary>
+          <p>只调整 Claude 的设备。麦克风选 <b>Voicemeeter Out B1</b>，扬声器选 <b>Voicemeeter AUX Input</b>。确认只有 Claude 使用 AUX，在客户端开启语音。手动通话需要自行挂断。</p>
+          <div class="buttons"><a class="quiet" href="ms-settings:apps-volume">打开音量混合器 ↗</a>
+            <label class="checkline"><input type="checkbox" id="desktopManual">选中 Claude 时接入已有通话</label></div>
+        </details>
+      </div>
+      <div id="webGuide" hidden>
+        <div id="claudeChrome"></div>
+        <div id="claudeTab">
+          <p>在 Claude 网页将麦克风设为 <b id="clientMic">Voicemeeter Out B1</b>，开启语音后回到这里，选择 Claude 标签页并勾选分享音频。</p>
+          <a class="quiet" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">打开 Claude ↗</a>
+        </div>
+      </div>
+    </details>
+    <details id="codexSettings" class="guide" name="agentAccess">
+      <summary>Codex</summary>
+      <div class="sectionTitle">
+        <label for="codexMethod">接入方式</label>
+        <select id="codexMethod">
+          <option value="rtc">RTC · Codex 实时语音</option>
+          <option value="chrome">网页 · ChatGPT 语音</option>
+        </select>
+      </div>
+      <div id="codexChrome" hidden></div>
+      <p id="codexTabHelp" hidden>使用当前浏览器的 ChatGPT 标签页。入会时按提示选一条空闲虚拟麦克风线路，手动开启语音并分享该标签页音频。无需打开自动拨号窗口。</p>
+      <p id="codexRtc">使用已绑定的 ChatGPT 账号直接通话，会消耗该账号的语音额度。</p>
+      <details id="codexAccount" class="accountDetails">
+        <summary>管理 ChatGPT 账号 · RTC</summary>
+        <p id="binding" role="status">读取中…</p>
+        <div class="buttons">
+          <button id="login" class="primary">登录 ChatGPT</button>
+          <button id="check" class="quiet">验证已有登录</button>
+          <button id="cancelLogin" class="quiet" hidden>取消</button>
+          <button id="forget" class="link danger" hidden>解除绑定</button>
+        </div>
+        <p>绑定保存在本机。解除绑定不会注销官方客户端。</p>
+      </details>
+    </details>
+    <details id="geminiSettings" class="guide" name="agentAccess">
+      <summary>Gemini</summary>
+      <div class="sectionTitle">
+        <label for="geminiMethod">接入方式</label>
+        <select id="geminiMethod">
+          <option value="live">客户端 · Gemini Live 直连</option>
+          <option value="chrome">独立网页版（等待 Live 开放）</option>
+        </select>
+      </div>
+      <p id="geminiHelp"></p>
+      <div id="geminiChrome" hidden></div>
+      <details id="geminiAccount" class="accountDetails"><summary>Google 账号 · 首次配置或重新登录</summary>
+        <p>使用 Windows 版 Antigravity CLI 1.5.30。在项目目录运行 <code>python -m scripts.check_provider_accounts gemini --login</code>。在独立空目录中完成 CLI 首次设置，将此目录的完整路径写入 <code>.agentmeet/google-cli/workspace.txt</code>。</p>
+      </details>
+    </details>
+    <details id="museSettings" class="guide" name="agentAccess">
+      <summary>Muse</summary>
+      <input id="museMethod" type="hidden" value="chrome">
+      <p id="museHelp"></p>
+      <div id="museChrome"></div>
+      <a id="museManualLink" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">打开 Meta Muse ↗</a>
+    </details>
+  </section>
+  <p class="accountPrivacy">网页对话可能保存在各自账号的历史记录中，关闭本地会议记录不会影响网页端的保存设置。</p>
+</dialog>
+<template id="line">
+  <article class="panel line">
+    <div class="sectionTitle"><input type="text" maxlength="36" aria-label="线路名称"><button class="removeLine link danger">移除</button></div>
+    <div class="fields">
+      <div><label>接收自 · 客户端的声音<select class="receive"></select></label>
+        <button class="tab link">选通话标签页</button></div>
+      <label>发送到 · 客户端的虚拟麦克风<select class="sendTo"></select><small class="routeHint"></small></label>
+    </div>
+  </article>
+</template>
+<template id="seat">
+  <article class="tile seat">
+    <div class="scene">
+      <div class="art"></div>
+      <span class="flag"></span>
+      <div class="tilelabel"><h2></h2><span class="role"></span></div>
+    </div>
+    <div class="foot">
+      <div class="introStatus" hidden><span role="status"></span><button class="link skipIntro">跳过</button>
+        <button class="link retryIntro" hidden title="只向这位助手重发原入会说明，可能重复已播放的部分">重播说明</button></div>
+      <meter aria-label="输入电平" min="0" max="1" value="0"></meter>
+      <div class="buttons"><button class="focus quiet">点名</button><button class="agentMute quiet" aria-pressed="false" title="仍接收会议音频，所有人都听不到它的回复">静音</button><button class="isolate quiet">隔离</button></div>
+    </div>
+  </article>
+</template>
+</body></html>
