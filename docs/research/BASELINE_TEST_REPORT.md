@@ -50,10 +50,10 @@ Push-Location .audit
 $oldPath = $env:Path
 try {
     $env:Path="$PWD\node-v22.22.0-win-x64;$oldPath"
-    ./env/Scripts/python.exe ../docs/phase0/floor.py
-    ./env/Scripts/python.exe -u ../docs/phase0/room.py --fixture
-    ./probe-env/Scripts/python.exe -u ../docs/phase0/probes.py
-    node ../docs/phase0/muse.mjs
+    ./env/Scripts/python.exe ../docs/research/phase0/floor.py
+    ./env/Scripts/python.exe -u ../docs/research/phase0/room.py --fixture
+    ./probe-env/Scripts/python.exe -u ../docs/research/phase0/probes.py
+    node ../docs/research/phase0/muse.mjs
 } finally {
     $env:Path=$oldPath
     Pop-Location
@@ -86,12 +86,12 @@ $env:PYTHONUTF8='1'
 $env:UV_PYTHON_INSTALL_DIR="$PWD\py"
 $env:UV_CACHE_DIR="$PWD\uvcache"
 uv venv --python 3.12.16 env
-uv pip install --python env/Scripts/python.exe -r ../docs/agora-win-py312.lock
+uv pip install --python env/Scripts/python.exe -r ../docs/research/agora-win-py312.lock
 Push-Location Agora/agent
 ../../env/Scripts/python.exe -m pytest -q tests
 ../../env/Scripts/python.exe agent.py dev --help
 Pop-Location
-uv pip install --python env/Scripts/python.exe -r ../docs/agora-fixed-win-py312.lock
+uv pip install --python env/Scripts/python.exe -r ../docs/research/agora-fixed-win-py312.lock
 Push-Location Agora/agent
 ../../env/Scripts/python.exe agent.py dev --help
 ../../env/Scripts/python.exe -m pytest -q tests
@@ -100,9 +100,9 @@ npm.cmd ci --prefix Agora/frontend --ignore-scripts --no-audit --no-fund
 npm.cmd run test:telemetry --prefix Agora/frontend
 npm.cmd run build --prefix Agora/frontend
 npm.cmd run lint --prefix Agora/frontend
-./env/Scripts/python.exe ../docs/phase0/floor.py
-./env/Scripts/python.exe -u ../docs/phase0/room.py
-./env/Scripts/python.exe -u ../docs/phase0/room.py --fixture
+./env/Scripts/python.exe ../docs/research/phase0/floor.py
+./env/Scripts/python.exe -u ../docs/research/phase0/room.py
+./env/Scripts/python.exe -u ../docs/research/phase0/room.py --fixture
 ```
 
 原始锁由 `uv pip install --only-binary :all: -r Agora/agent/requirements.txt` 解析后经 `uv pip freeze` 导出。修正锁仅增加 httpx 0.29.0、httpcore 1.0.9、Pillow 13.0.0。两份均为版本快照，不含 wheel 哈希。Windows [LiveKit 1.14.0 ZIP](https://github.com/livekit/livekit/releases/tag/v1.14.0) 的 SHA-256 为 `9cb9013805b0f44dc03407661a966880decc49b360c62d140357ab6b09842d1e`。
@@ -115,8 +115,8 @@ npm.cmd run lint --prefix Agora/frontend
 uv venv --python 3.12.16 probe-env
 uv pip install --python probe-env/Scripts/python.exe claude-agent-sdk==0.2.193
 npm.cmd install --prefix spikes --ignore-scripts --no-audit --no-fund @google/gemini-cli@0.73.0 @muse-code/sdk@1.4.28
-./probe-env/Scripts/python.exe -u ../docs/phase0/probes.py
-node ../docs/phase0/muse.mjs
+./probe-env/Scripts/python.exe -u ../docs/research/phase0/probes.py
+node ../docs/research/phase0/muse.mjs
 curl.exe -sS -w "%{http_code}" https://api.openai.com/v1/models/gpt-6.3-astra
 curl.exe -sS -w "%{http_code}" https://api.openai.com/v1/models/gpt-6.2-astra
 ```

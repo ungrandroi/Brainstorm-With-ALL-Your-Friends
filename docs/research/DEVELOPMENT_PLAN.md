@@ -155,7 +155,7 @@ class AgentAdapter(Protocol):
 
 认证状态与会话状态分开保存。服务商连接按 `owner_id + provider + account_ref + runtime_id + auth_mode` 隔离，使用不含密钥的内部引用。官方客户端保管其登录态；自管凭据留在运行侧凭据管理器。凭据、登录链接、验证码和授权回调不得进入会议事件、提示词、日志或导出。服务商无法确认账号时显示「待验证」，不以 SDK 握手成功代替身份确认。
 
-具体服务商限制见[接入矩阵](docs/AGENT_INTEGRATION_MATRIX.md)，落地顺序见[实施计划](docs/IMPLEMENTATION_PLAN.md)。
+具体服务商限制见[接入矩阵](AGENT_INTEGRATION_MATRIX.md)，落地顺序见[实施计划](IMPLEMENTATION_PLAN.md)。
 
 ## 5. Conference Harness
 

@@ -1,6 +1,6 @@
 # AgentMeet 网页通话缓冲对照
 
-2026-12-14，在本机 Windows、无界面 Chrome 和 48 kHz 无声输出环境测试。运行方式见 [README](../README.md#对比不同参会人数的缓冲)。
+2026-12-14，在本机 Windows、无界面 Chrome 和 48 kHz 无声输出环境测试。运行方式见 [README](USER_GUIDE.md#对比不同参会人数的缓冲)。
 
 ## 结论
 

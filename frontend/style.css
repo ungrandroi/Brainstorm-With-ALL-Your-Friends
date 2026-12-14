@@ -1,13 +1,32 @@
 *{box-sizing:border-box}
-:root{font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1c2540;background:#f6f7fb;--blue:#5747df;--muted:#69748b;--border:#e2e6ee}
+/* Colour tokens. One light theme: flat surfaces, no decorative backgrounds.
+   Rules below take every colour from here, apart from a few translucent shadows. */
+:root{color-scheme:light;
+  --bg:#f6f7fb;--surface:#fff;--surface-2:#f8f9fd;--surface-3:#eef1f8;--hover:#f7f7ff;--control:#fff;
+  --border:#e2e6ee;--border-soft:#edf0f6;--border-input:#dadfeb;--border-strong:#bcc3d4;
+  --text:#1c2540;--text-2:#253252;--text-3:#354365;--muted-strong:#515e79;--muted:#657089;
+  --blue:#5747df;--accent:#5747df;--accent-hover:#4737c6;--ring:#7367ec;--focus:#9b92ff;
+  --primary-text:#44399c;--primary-icon:#6253d9;--primary-tint:#f1eeff;--primary-border:#cbc6f3;
+  --ok:#19b88d;--ok-text:#087360;--ok-tint:#e0f8ef;--ok-border:#a9e0cd;
+  --warn-text:#774811;--warn-tint:#fff2da;--warn-border:#f6d2a0;
+  --warn:#d68a14;--info:#538ce0;--info-text:#214983;
+  --danger:#b53843;--danger-tint:#fff3f2;
+  --tint:var(--surface-3);--ink:var(--muted-strong)}
+/* Each participant has one pale tint and one ink colour. */
+.host{--tint:#efecff;--ink:#4939a8}
+.claude{--tint:#fdeee4;--ink:#ae4927}
+.codex{--tint:#e2f5ef;--ink:#145d5b}
+.gemini{--tint:#f2eafd;--ink:#6430a6}
+.muse{--tint:#e6f0fd;--ink:#224aaf}
+:root{font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--text);background:var(--bg)}
 body,h1,h2,p{margin:0}
 [hidden]{display:none!important}
 button,select,input{font:inherit;color:inherit;cursor:pointer}
 button{border:none;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;white-space:nowrap;font-size:14px;font-weight:600;transition:background .16s,color .16s}
 button:hover,.link{color:var(--blue)}
 button:disabled{opacity:.47;cursor:not-allowed}
-:focus-visible{outline:3px solid #9b92ff;outline-offset:2px}
-header{background:#fff;border-bottom:1px solid var(--border)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{background:var(--surface);border-bottom:1px solid var(--border)}
 .bar,main{width:min(990px,92%);margin:auto}
 .bar,.brand,.profile,.logo{display:flex;align-items:center}
 .bar{height:72px;justify-content:space-between}
@@ -22,15 +41,15 @@ header{background:#fff;border-bottom:1px solid var(--border)}
 h1{font-size:28px;letter-spacing:-1px;line-height:1.4}
 h2{font-size:17px}
 p,small{font-size:13px;color:var(--muted);margin-top:6px}
-.quiet,.primary{min-height:42px;padding:0 17px;border:1px solid var(--border);background:white}
-.quiet:hover{background:#f7f7ff}
-.danger{color:#b53843}.danger:hover{background:#fff3f2;color:#b53843}
-.primary{background:var(--blue);color:white;border-color:transparent;box-shadow:0 3px 5px #3422b51a}
-.primary:hover{background:#4737c6;color:white}
-.panel{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:0 3px 12px #1c254003}
-.badge{font-size:12px;font-weight:500;background:#f1f3f8;border-radius:7px;padding:4px 9px;color:#616f88;white-space:nowrap}
+.quiet,.primary{min-height:42px;padding:0 17px;border:1px solid var(--border);background:var(--control)}
+.quiet:hover{background:var(--hover)}
+.danger{color:var(--danger)}.danger:hover{background:var(--danger-tint);color:var(--danger)}
+.primary{background:var(--accent);color:white;border-color:transparent;box-shadow:0 3px 5px #3422b51a}
+.primary:hover{background:var(--accent-hover);color:white}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:0 3px 12px #1c254003}
+.badge{font-size:12px;font-weight:500;background:var(--surface-3);border-radius:7px;padding:4px 9px;color:var(--muted);white-space:nowrap}
 select{border-radius:8px}
-dialog{width:min(470px,94%);padding:24px;border:0;border-radius:18px;color:inherit}
+dialog{width:min(470px,94%);padding:24px;border:0;border-radius:18px;color:inherit;background:var(--surface)}
 dialog::backdrop{background:#151b3660}
 dialog h3{font-size:16px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--border)}
 dialog .buttons{margin:14px 0}

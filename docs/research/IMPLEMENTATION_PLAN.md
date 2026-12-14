@@ -1,10 +1,10 @@
 # 选型后的文件级实施顺序
 
-依据 [ADR-0001](ARCHITECTURE_DECISION.md) 和[开发计划第 4.4 节](../AgentMeet_Development_Plan.md#44-个人账号与邀请入会)。第一版采用独立 Python asyncio 服务、SQLite、LiveKit 和最小 Web 客户端。先验证服务商账号和真实会话，再让两个会话共享可控的公共事件。保留独立目录，不改 Orca。
+依据 [ADR-0001](ARCHITECTURE_DECISION.md) 和[开发计划第 4.4 节](DEVELOPMENT_PLAN.md#44-个人账号与邀请入会)。第一版采用独立 Python asyncio 服务、SQLite、LiveKit 和最小 Web 客户端。先验证服务商账号和真实会话，再让两个会话共享可控的公共事件。保留独立目录，不改 Orca。
 
 ## 已实现的本机语音会议
 
-已实现服务商绑定、独立新会话、邀请确认、可选历史共享、点名、停止回复、移出和结束会议。详见[运行说明](../README.md)。下表保留目标设计，当前实现有以下范围限制。
+已实现服务商绑定、独立新会话、邀请确认、可选历史共享、点名、停止回复、移出和结束会议。详见[运行说明](../../README.md)。下表保留目标设计，当前实现有以下范围限制。
 
 - 1A–1B 已提供依赖锁、模拟适配器及本机单用户 SQLite 绑定。每个服务商一次只绑定一个账号，尚未提供跨用户或远程账号委托。
 - 1C–1D 已接通两个客户端的无凭据初始化，真实模型付费实验仍待验证。Codex 等待最终回答，Claude 支持文本增量。工具请求默认拒绝，当前只建新会话，生成期间中断会关闭真实会话。未实现跨进程恢复和完整工具审批。
@@ -13,7 +13,7 @@
 
 ## 已有的本机账号检查
 
-[检查脚本](../scripts/check_provider_accounts.py)只做邀请前检查。以下命令在仓库根目录运行。默认不会打开登录页，不会调用模型，也不会创建会议席位。
+[检查脚本](../../scripts/check_provider_accounts.py)只做邀请前检查。以下命令在仓库根目录运行。默认不会打开登录页，不会调用模型，也不会创建会议席位。
 
 ```powershell
 ./.venv/Scripts/python.exe -B scripts/check_provider_accounts.py codex claude
@@ -23,7 +23,7 @@
 - 仅在本人准备登录 Codex 时运行 `python scripts/check_provider_accounts.py codex --login`。它会调用[官方 CLI](https://developers.openai.com/codex/cli/reference/) 的浏览器登录并复查状态，使用当前 Codex 个人配置。已登录时可只检查，不触发新登录。
 - Claude 仅检查个人 Console 的 `ANTHROPIC_API_KEY`。存在该环境变量时向 [Anthropic 模型目录](https://platform.claude.com/docs/en/api/models/list)发送一次只读请求。脚本不保存密钥，暂不验证云平台或自定义地址。不要在命令行参数或项目文件中写入密钥。
 - `local` 表示 Codex 本地客户端报告登录，`verified` 表示 Claude 模型目录可访问。退出码 0 仅代表所选检查通过，1 代表至少一项未通过。两者都不能作为服务端准入凭证。真实账号身份、推理权限和会话仍需在对应运行时核验。
-- 现有[离线测试](../tests/test_provider_accounts.py)覆盖七种情形。[会议测试](../tests/test_meeting.py)覆盖账号绑定、邀请和隔离。网页使用单独的 Codex 配置，首次请从网页登录。
+- 现有[离线测试](../../tests/test_provider_accounts.py)覆盖七种情形。[会议测试](../../tests/test_meeting.py)覆盖账号绑定、邀请和隔离。网页使用单独的 Codex 配置，首次请从网页登录。
 
 ## Phase 1 · 服务商账号与真实会话
 

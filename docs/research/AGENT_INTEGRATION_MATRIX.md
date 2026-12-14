@@ -39,7 +39,7 @@
 
 ## 个人账号的连接与邀请
 
-按[开发计划第 4.4 节](../AgentMeet_Development_Plan.md#44-个人账号与邀请入会)，登录结果只返回给发起邀请的个人资料。每个 Agent 单独展示当前连接来源。首版的[本机检查命令](IMPLEMENTATION_PLAN.md#已有的本机账号检查)只覆盖 Codex 和 Claude 的部分认证方式。
+按[开发计划第 4.4 节](DEVELOPMENT_PLAN.md#44-个人账号与邀请入会)，登录结果只返回给发起邀请的个人资料。每个 Agent 单独展示当前连接来源。首版的[本机检查命令](IMPLEMENTATION_PLAN.md#已有的本机账号检查)只覆盖 Codex 和 Claude 的部分认证方式。
 
 - **Codex** 可从 [App Server](https://learn.chatgpt.com/docs/app-server) 调用 `account/read`。无可用账号时，本人主动发起 `account/login/start`，按 loginId 匹配 `account/login/completed`，再读账号并核对认证方式。取消时发 `account/login/cancel`，忽略迟到回调。收到 `account/updated` 重新检查已有绑定。解除 AgentMeet 绑定时不调用共享客户端的 `account/logout`。
 - **Claude Code** 的第三方应用入口遵守 [Anthropic 认证限制](https://code.claude.com/docs/en/legal-and-compliance)。本机 Claude.ai 已登录不能作为 AgentMeet 的 SDK 接入凭据。第三方应用不能提供 Claude.ai 订阅账号登录或转用个人订阅令牌。

@@ -25,6 +25,8 @@ const icons = {
   brief:'M5 3h14v18H5z M9 8h6M9 12h6M9 16h3',
   route:'M3 8h17l-4-4M21 16H4l4 4',
   plug:'M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4',
+  pulse:'M3 12h4l2.5-7 5 14 2.5-7h4',
+  help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9.6 9.3a2.5 2.5 0 1 1 3.9 2.1c-.9.6-1.5 1.1-1.5 2.1M12 16.9v.1',
   settings:'M10 2h4l.6 2.6 2.1 1.2 2.6-.7 2 3.5-2 1.9v3l2 1.9-2 3.5-2.6-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.6.7-2-3.5 2-1.9v-3l-2-1.9 2-3.5 2.6.7 2.1-1.2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
   muse:'M2 15c0-4 2-9 5-9 4 0 7 12 12 12 2 0 3-1 3-4 0-4-2-8-5-8-4 0-7 12-12 12-2 0-3-1-3-3Z',
   gemini:'M12 2C11 8 8 11 2 12c6 1 9 4 10 10 1-6 4-9 10-10-6-1-9-4-10-10Z',
@@ -36,8 +38,6 @@ const icons = {
 };
 const svg = key => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[key]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML=svg(el.dataset.icon));
-const waves = '<svg class="waves" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">'+Array.from({length:27},(_,i)=>'<path d="M-10 '+(82+i*4)+' C86 '+(-45+i*10)+' 265 '+(328-i*9)+' 375 '+(95+i*3)+'" fill="none" stroke="#c2bdff" stroke-opacity=".39" stroke-width=".85"/>').join('')+'</svg>';
-document.querySelectorAll('.scene').forEach(el=>el.insertAdjacentHTML('afterbegin',waves));
 let startedAt;
 function clock() {
   const seconds=Math.floor((performance.now()-startedAt)/1000);
@@ -57,7 +57,7 @@ for (const {key,name,method} of roster) {
   const card=document.createElement('article');
   card.className='tile picker '+key;
   const settings=name+t(' 接入设置');
-  card.innerHTML='<label><span class="scene">'+waves+'<span class="art">'+svg(key)+'</span></span>'+
+  card.innerHTML='<label><span class="scene"><span class="art">'+svg(key)+'</span></span>'+
     '<span class="pickDetails"><span><strong>'+name+'</strong><small id="'+key+'Preview"></small></span>'+
     '<input type="checkbox" value="'+key+'" aria-label="'+name+'"></span></label>'+
     '<a class="accessLink" id="'+key+'Access" href="#'+key+'Settings" aria-label="'+settings+'" title="'+settings+'">'+svg('settings')+'<span>'+t('设置')+'</span></a>';
@@ -1036,7 +1036,6 @@ function showSeats(isolated=new Set()) {
     const el = seat.el = $('seat').content.firstElementChild.cloneNode(true);
     const kind=!i?'host':['claude','codex','gemini','muse'].includes(seat.name.toLowerCase())?seat.name.toLowerCase():'mock';
     el.classList.add(kind);
-    el.querySelector('.scene').insertAdjacentHTML('afterbegin',waves);
     el.querySelector('.art').innerHTML=svg(kind);
     el.querySelector('h2').textContent = speakerName(seat.name);
     el.querySelector('.role').textContent=!i?t('主持人'):seat.web?(seat.web==='codex'?t('ChatGPT 网页语音'):t('网页语音')):seat.gemini?'Gemini Live':seat.native?t('RTC 实时语音'):seat.stream?t('网页通话'):t('客户端');
