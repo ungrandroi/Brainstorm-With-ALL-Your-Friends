@@ -1029,6 +1029,7 @@ function showSeats(isolated=new Set()) {
   }
   $('seats').classList.toggle('even',seats.length===2 || seats.length===4);
   $('seats').classList.toggle('solo',seats.length===1);
+  $('seats').dataset.count=seats.length;
   // Keep the same controls and click handlers across roster changes.
   const hostControls=$('hostControls');
   $('seats').replaceChildren();

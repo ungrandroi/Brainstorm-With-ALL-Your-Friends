@@ -28,7 +28,7 @@ meter::-webkit-meter-optimum-value{background:var(--ok)}
 .clientChoice button[aria-pressed=true]{color:var(--blue);background:var(--surface);box-shadow:0 1px 3px #323b6721}
 #desktopStatus{color:var(--ok-text)}
 #desktopStatus.problem{color:var(--danger)}
-.bar,main{width:min(1120px,92%);max-width:1120px}
+.bar,main{width:min(1200px,92%);max-width:1200px}
 .roomtitle,.readout,.micicon,.art,.tilelabel,.foot,.flag{display:flex;align-items:center}
 .roomtitle{gap:8px 14px;flex-wrap:wrap}
 .keepCall{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--muted-strong)}
@@ -45,19 +45,19 @@ meter::-webkit-meter-optimum-value{background:var(--ok)}
 .tile{border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 3px 12px #1c254009,0 0 0 1px var(--border);min-width:0}
 .scene{height:clamp(208px,29vh,310px);position:relative;display:grid;place-items:center;isolation:isolate;background:var(--tint)}
 .art{height:82px;width:82px;background:var(--tint);color:var(--ink);transition:box-shadow .16s}
-.scene .art{background:var(--surface);box-shadow:0 0 0 8px #ffffff73}
+.scene .art{background:var(--surface);box-shadow:0 0 0 9px #ffffff80,0 0 0 22px #ffffff3d}
 .art svg{width:43px;height:43px}
-.flag{position:absolute;top:15px;left:16px;padding:4px 10px;border-radius:12px;background:var(--surface);color:var(--muted-strong);font-size:12px;gap:6px}
+.flag{position:absolute;top:15px;left:16px;padding:5px 11px;border-radius:13px;background:var(--surface);color:var(--muted-strong);font-size:13px;gap:6px}
 .flag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--border-strong)}
 .seat:not(.isolated) .flag:before{background:var(--ok)}
 .tilelabel{position:absolute;bottom:15px;left:18px;right:18px;gap:9px}
-.tilelabel h2{font-size:18px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.tilelabel>span{font-size:12px;color:var(--muted-strong);background:#ffffffb3;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.tilelabel h2{font-size:19px;letter-spacing:-.3px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.tilelabel>span{font-size:13px;color:var(--muted-strong);background:#ffffffb3;padding:3px 9px;border-radius:8px;white-space:nowrap}
 .foot{padding:14px 16px;min-height:74px;gap:8px;justify-content:center;color:var(--muted-strong);font-size:14px}
 .foot>.mutedlabel{display:flex;width:17px}
 .seat .foot{flex-direction:column;padding:10px 16px;min-height:80px}
 .seat .buttons{justify-content:center}
-.seat .buttons button{min-height:32px;padding:0 11px;font-size:13px}
+.seat .buttons button{min-height:38px;padding:0 11px;font-size:14px}
 .stage.solo .seat.host .foot:before{content:"我的麦克风";font-size:13px}
 #live .readout{padding:12px 18px;gap:12px;flex-wrap:wrap}
 #live .micicon{width:36px;height:36px}
@@ -90,8 +90,10 @@ body:has(#live:not([hidden])) #status{color:var(--ok-text)}
 .art{width:50px;height:50px}
 .scene .art{box-shadow:0 0 0 5px #ffffff73}
 .art svg{width:28px;height:28px}
-.flag{top:54px;left:92px}
+.flag{top:54px;left:92px;padding:4px 10px;font-size:12px}
 .tilelabel{bottom:auto;top:19px;left:92px}
+.tilelabel h2{font-size:18px}
+.tilelabel>span{font-size:12px}
 .foot,.seat .foot{min-height:48px;padding:10px 16px}
 .heading{margin-top:16px}
 #hostControls button{min-height:42px;font-size:14px}
@@ -112,10 +114,10 @@ body:has(#live:not([hidden])) #status{color:var(--ok-text)}
 .accessLink:hover,.accessLink:focus-visible{color:var(--blue);border-color:var(--primary-border)}
 .picker:hover{box-shadow:0 6px 19px #32355c14,0 0 0 1px var(--primary-border);transform:translateY(-2px)}
 .picker .scene{height:clamp(140px,18vh,184px);display:grid;place-items:center;padding:0}
-.picker .art{width:70px;height:70px}
-.picker .art svg{width:38px;height:38px}
+.picker .art{width:76px;height:76px}
+.picker .art svg{width:40px;height:40px}
 .pickDetails{display:flex;align-items:center;justify-content:space-between;padding:15px 19px;gap:8px}
-.pickDetails strong{font-size:18px;letter-spacing:-.3px}
+.pickDetails strong{font-size:19px;letter-spacing:-.3px}
 .pickDetails small{display:block;margin-top:2px;color:var(--muted)}
 .pickDetails input{appearance:none;flex:none;width:23px;height:23px;margin:0;padding:0;border:1.5px solid var(--border-strong);border-radius:7px;background:var(--surface);display:grid;place-content:center}
 .pickDetails input:checked{background:var(--accent);border-color:var(--accent)}
@@ -169,7 +171,7 @@ body:has(#live:not([hidden])) #status{color:var(--ok-text)}
 .inviteRow .art{height:46px;width:46px;box-shadow:none;flex:none}
 .inviteRow .art svg{width:27px;height:27px}
 .inviteRow h3{font-size:16px;margin:0 0 2px}
-.inviteRow .flag{display:inline;position:static;padding:0;background:none;color:var(--muted);font-size:12px}
+.inviteRow .flag{display:inline;position:static;padding:0;background:none;color:var(--muted);font-size:13px}
 .inviteRow .flag:before{display:none}
 .inviteRow>.quiet{margin-left:auto;min-width:114px;min-height:38px;padding:0 12px}
 .inviteRow .manualGemini{font-size:12px;margin-left:8px}
@@ -311,7 +313,7 @@ body:has(#live:not([hidden])) #status{color:var(--ok-text)}
 #meetingOptions>div,#meetingOptions>#manualLines{border-top:1px solid var(--border)}
 #meetingOptions:has(#routePlan[hidden])>#manualLines{border-top:none}
 .settingRow>summary:hover .rowTitle,.myAudio summary:hover strong,.settingRow[open] .rowTitle{color:var(--blue)}
-.rowTitle{font-size:15px}
+.rowTitle{font-size:16px}
 .rowIcon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;flex:none;background:var(--primary-tint);color:var(--primary-icon)}
 .rowIcon svg{width:20px;height:20px}
 #channels .rowIcon{background:var(--ok-tint);color:var(--ok-text)}
@@ -398,7 +400,7 @@ select:hover:not(:disabled){border-color:var(--border-strong)}
 @keyframes ripple{from{transform:scale(.9);opacity:.75}to{transform:scale(1.5);opacity:0}}
 .invitation{transition:box-shadow .18s}
 .invitation:hover{box-shadow:0 6px 19px #32355c14,0 0 0 1px var(--primary-border)}
-#live>details.guide>summary{display:flex;align-items:center;gap:14px;list-style:none;font-size:15px;line-height:1.5;color:var(--text-2)}
+#live>details.guide>summary{display:flex;align-items:center;gap:14px;list-style:none;font-size:16px;line-height:1.5;color:var(--text-2)}
 #live>details.guide>summary:after{content:"";flex:none;width:7px;height:7px;margin:0 4px 3px auto;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 #live>details.guide[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
 #live>details.guide>summary:hover,#live>details.guide[open]>summary{color:var(--blue)}
@@ -407,6 +409,49 @@ select:hover:not(:disabled){border-color:var(--border-strong)}
 #live>#quality .rowIcon{background:var(--ok-tint);color:var(--ok-text)}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+/* Seats. The stage takes its columns from the number of seats, so four or five
+   participants sit in one row. Each tile centres the avatar, name and line. */
+.tile{container-type:inline-size}
+.seat{display:flex;flex-direction:column}
+.seat .foot{flex:1;justify-content:flex-start;padding:14px 16px 16px;gap:10px}
+.seat .foot>.buttons{margin-top:auto}
+.seat .buttons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:min(100%,400px)}
+.seat .buttons button{padding:0 4px}
+#hostControls{width:min(100%,400px)}
+#hostControls button{min-height:38px}
+@container (max-width:420px){
+  :lang(en) .seat .buttons{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  :lang(en) #hostControls button{white-space:normal;line-height:1.2}
+}
+@media(min-width:761px){
+  .stage[data-count="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .stage[data-count="5"]>.seat{grid-column:span 2}
+  .stage[data-count="5"]>.seat:nth-last-child(-n+2 of .seat){grid-column:span 3}
+  .seat .scene,.stage.solo .seat .scene{height:auto;max-height:none;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 16px 22px}
+  .seat .art{width:84px;height:84px;flex:none}
+  .seat .art svg{width:44px;height:44px}
+  .seat .tilelabel{position:static;flex-direction:column;gap:6px;margin-top:17px;max-width:100%}
+  .seat .tilelabel h2{font-size:20px;max-width:100%}
+  .stage[data-count="2"] .seat .art{width:100px;height:100px}
+  .stage[data-count="2"] .seat .art svg{width:52px;height:52px}
+  .stage[data-count="2"] .seat .tilelabel h2{font-size:22px}
+  /* The speaking mode, its status and the repeat filter share one row. */
+  #floorPanel{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+  #floorPanel .turnInfo{margin:0}
+  #floorPanel .turnInfo:not(#repeatControls){flex:1 1 260px}
+  /* Alone in the room, the host tile is one short row. */
+  .stage.solo .seat .scene{flex-direction:row;justify-content:flex-start;min-height:0;padding:34px 42px;gap:30px}
+  .stage.solo .seat .tilelabel{margin:0;align-items:flex-start}
+  .stage.solo .seat .flag{top:50%;left:auto;right:26px;transform:translateY(-50%)}
+}
+@media(min-width:1000px){
+  .stage[data-count="4"],.stage[data-count="7"],.stage[data-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1180px){
+  .stage[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stage[data-count="5"]>.seat,.stage[data-count="5"]>.seat:nth-last-child(-n+2 of .seat){grid-column:auto}
 }
 
 #language{font-size:13px;min-height:36px}

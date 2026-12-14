@@ -37,7 +37,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border)}
 .profile{gap:18px;font-size:13px;color:var(--muted)}
 .heading{margin:32px 0 22px}
 h1{font-size:28px;letter-spacing:-1px;line-height:1.4}
-h2{font-size:17px}
+h2{font-size:18px}
 p,small{font-size:13px;color:var(--muted);margin-top:6px}
 .quiet,.primary{min-height:42px;padding:0 17px;border:1px solid var(--border);background:var(--control)}
 .quiet:hover{background:var(--hover)}
