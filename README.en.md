@@ -71,7 +71,7 @@ Then open <http://127.0.0.1:8721/?lang=en> in Chrome or Edge.
 
 Connection details, audio channels and troubleshooting for every assistant live in the [user guide](docs/USER_GUIDE.md). It is long, thorough, and mostly in Chinese.
 
-## The fine print
+## Limitations
 
 - **Windows only, for now.** Speech synthesis and desktop-client control use Windows APIs. Mac users are welcome to watch.
 - **Calls use each provider's quota** and may show up in each provider's chat history. This project has no say over their billing.
