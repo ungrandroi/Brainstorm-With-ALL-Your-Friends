@@ -4,8 +4,8 @@
 
 # Brainstorm With ALL Your Friends
 
-**把 Claude、Codex、Gemini 和 Muse 拉进同一场语音会议。**<br>
-你当主持人，它们轮流发言。终于不用在四个标签页之间当传话筒了。
+**邀请你所有的 AI 朋友，一起开个会！** 🎉<br>
+Claude、Codex、Gemini 和 Muse 围坐一桌，你一言我一语，把你的点子聊个透。
 
 **简体中文** · [English](README.en.md) · [使用手册](docs/USER_GUIDE.md)
 

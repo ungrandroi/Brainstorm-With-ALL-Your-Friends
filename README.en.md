@@ -4,8 +4,8 @@
 
 # Brainstorm With ALL Your Friends
 
-**Put Claude, Codex, Gemini and Muse in one voice meeting.**<br>
-You host, they take turns. No more playing messenger between four browser tabs.
+**Invite all your AI friends to one meeting!** 🎉<br>
+Claude, Codex, Gemini and Muse around one table, talking your idea through out loud.
 
 [简体中文](README.md) · **English** · [User guide](docs/USER_GUIDE.md)
 
