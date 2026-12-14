@@ -4,8 +4,7 @@
 
 # Brainstorm With ALL Your Friends
 
-**邀请你所有的 AI 朋友，一起开个会！** 🎉<br>
-Claude、Codex、Gemini 和 Muse 围坐一桌，你一言我一语，把你的点子聊个透。
+**邀请你所有的 AI 朋友，一起开会！** 🎉
 
 **简体中文** · [English](README.en.md) · [使用手册](docs/USER_GUIDE.md)
 

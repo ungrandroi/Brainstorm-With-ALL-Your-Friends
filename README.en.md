@@ -4,8 +4,7 @@
 
 # Brainstorm With ALL Your Friends
 
-**Invite all your AI friends to one meeting!** 🎉<br>
-Claude, Codex, Gemini and Muse around one table, talking your idea through out loud.
+**Invite all your AI friends to one meeting!** 🎉
 
 [简体中文](README.md) · **English** · [User guide](docs/USER_GUIDE.md)
 
