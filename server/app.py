@@ -63,10 +63,12 @@ def create_app(root, providers=None, speech=None):
 
     async def assets(request):
         name = "index.html" if request.path in ("/", "/calls") else request.path.lstrip("/")
-        types = {".html": "text/html", ".svg": "image/svg+xml",
-                 ".js": "text/javascript", ".css": "text/css"}
+        suffix = Path(name).suffix
+        if suffix == ".png":
+            return web.Response(body=(STATIC/name).read_bytes(), content_type="image/png")
+        types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
         return web.Response(text=(STATIC/name).read_text(encoding="utf-8"),
-                            content_type=types[Path(name).suffix])
+                            content_type=types[suffix])
 
     def snapshot():
         active = set(browsers)
@@ -341,7 +343,7 @@ def create_app(root, providers=None, speech=None):
         await room.close()
         store.close()
 
-    for path in ["/", "/calls", "/icon.svg", "/style.css", "/calls.css", "/repetition.js",
+    for path in ["/", "/calls", "/icon.png", "/style.css", "/calls.css", "/repetition.js",
                  "/i18n.js", "/calls.js", "/floor.js", "/floor-worklet.js", "/briefing.js", "/minutes.js", "/mixer.js", "/browser-line.js", "/gemini-line.js", "/gemini-mic.js", "/gemini-playback.js", "/audio-quality.js", "/codex-line.js", "/commands.js", "/command-mic.js"]:
         app.router.add_get(path, assets)
     app.router.add_get("/api/state", state)

@@ -28,14 +28,12 @@ button:disabled{opacity:.47;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 header{background:var(--surface);border-bottom:1px solid var(--border)}
 .bar,main{width:min(990px,92%);margin:auto}
-.bar,.brand,.profile,.logo{display:flex;align-items:center}
+.bar,.brand,.profile{display:flex;align-items:center}
 .bar{height:72px;justify-content:space-between}
 .brand{font-size:21px;font-weight:700;letter-spacing:-.65px;gap:11px;line-height:1.2}
 #productName,#productName span{white-space:nowrap}
 #productName strong{color:var(--blue);letter-spacing:.01em;font-weight:800}
-.logo{width:37px;height:37px;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#8372ff,#4533cd);gap:3px;box-shadow:0 3px 8px #5644ca28}
-.logo i{background:white;width:3px;height:9px;border-radius:4px}
-.logo i:nth-child(2){height:20px}.logo i:nth-child(3){height:14px}.logo i:nth-child(4){height:23px}
+.logo{width:40px;height:40px;flex:none}
 .profile{gap:18px;font-size:13px;color:var(--muted)}
 .heading{margin:32px 0 22px}
 h1{font-size:28px;letter-spacing:-1px;line-height:1.4}
