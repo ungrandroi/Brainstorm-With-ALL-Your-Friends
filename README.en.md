@@ -13,6 +13,7 @@ You host, they take turns. No more playing messenger between four browser tabs.
 [![Forks](https://img.shields.io/github/forks/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&logo=github&label=Forks&color=5747df)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/forks)
 [![Watchers](https://img.shields.io/github/watchers/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&logo=github&label=Watch&color=5747df)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/watchers)
 [![Last commit](https://img.shields.io/github/last-commit/ungrandroi/Brainstorm-With-ALL-Your-Friends?style=flat-square&color=19b88d)](https://github.com/ungrandroi/Brainstorm-With-ALL-Your-Friends/commits/main)
+[![License: MIT](https://img.shields.io/badge/License-MIT-19b88d?style=flat-square)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-only%20for%20now-657089?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-657089?style=flat-square&logo=python&logoColor=white)
 ![Node.js 22](https://img.shields.io/badge/Node.js-22-657089?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -111,6 +112,10 @@ npm test
 ```
 
 Currently 106 Python tests and 53 browser tests, all on synthetic audio and mock accounts. No real AI is disturbed.
+
+## License
+
+[MIT](LICENSE). Use it and change it as you like; just keep the copyright notice.
 
 ## If you like it
 
