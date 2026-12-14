@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/icon.svg" width="76" alt="">
+<img src="docs/images/icon.png" width="180" alt="Project icon: AI assistants brainstorming around a table">
 
 # Brainstorm With ALL Your Friends
 
